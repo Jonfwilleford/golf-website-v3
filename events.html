@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Henderson Country Club Restaurant, Bar, Weddings, Private Parties, Corporate Events, Golf Tournaments — Henderson, TX.">
+  <title>Events &amp; Dining | Henderson Country Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/pages/events.css">
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────────────────────── -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Henderson CC</a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Tee Times</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div id="nav-drawer" class="nav-drawer" role="dialog" aria-label="Navigation menu">
+  <a href="index.html">Home</a>
+  <a href="booking.html">Tee Times</a>
+  <a href="events.html">Events</a>
+  <a href="membership.html">Membership</a>
+  <a href="contact.html">Contact</a>
+</div>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ── Restaurant section (wine sub-brand) ───────────────────────────── -->
+  <section id="restaurant" class="restaurant-section" style="padding-top: calc(var(--nav-h) + var(--space-xl))" aria-labelledby="restaurant-heading">
+    <div class="container">
+      <div class="restaurant-inner">
+
+        <div class="restaurant-image reveal">
+          <div class="restaurant-image-placeholder" aria-hidden="true">Restaurant Photography</div>
+        </div>
+
+        <div class="restaurant-body">
+          <p class="eyebrow reveal">Dining &amp; Bar</p>
+          <div class="restaurant-rule reveal"></div>
+          <h2 id="restaurant-heading" class="reveal" style="color:var(--cream)">The 19th Hole</h2>
+          <p class="reveal" style="margin-top:1.25rem">
+            Pull up a barstool after your round. The Henderson CC grill serves hearty
+            East Texas comfort food — burgers, chicken-fried steak, daily specials —
+            alongside a full bar with cold drafts, cocktails, and everything in between.
+          </p>
+          <p class="reveal" style="margin-top:1rem">
+            Whether you're celebrating a birdie, hosting a private dinner, or just hungry
+            after 9 holes, you're always welcome at the table.
+          </p>
+          <div class="restaurant-ctas reveal">
+            <button class="btn-wine" data-modal="menu" aria-haspopup="dialog">View Menu</button>
+            <a href="contact.html" class="btn-wine-outline">Reserve a Table</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Events section ────────────────────────────────────────────────── -->
+  <section id="events" class="event-types" aria-labelledby="events-heading">
+    <div class="container">
+      <div style="text-align:center">
+        <p class="eyebrow reveal">Host Your Event</p>
+        <div class="brass-rule reveal" style="margin:1rem auto"></div>
+        <h2 id="events-heading" class="reveal">Every Occasion,<br>Beautifully Set</h2>
+        <p class="reveal" style="margin:1rem auto 0;max-width:52ch;text-align:center">
+          From intimate gatherings to grand celebrations, Henderson Country Club offers
+          a one-of-a-kind setting in the East Texas pines — with full-service staff
+          and a full bar for every event.
+        </p>
+      </div>
+
+      <div class="event-type-grid">
+
+        <div id="weddings" class="event-card reveal">
+          <p class="eyebrow">Weddings</p>
+          <h3>Say "I Do"<br>Among the Pines</h3>
+          <p>Ceremony and reception packages in a scenic natural setting. Indoor and outdoor options available.</p>
+          <div class="event-details">
+            <p>Up to 200 guests &nbsp;·&nbsp; Full bar included &nbsp;·&nbsp; Catering available</p>
+          </div>
+        </div>
+
+        <div class="event-card reveal">
+          <p class="eyebrow">Private Parties</p>
+          <h3>Celebrate<br>Your Way</h3>
+          <p>Birthdays, anniversaries, reunions, and more. Private room available, or rent the full clubhouse.</p>
+          <div class="event-details">
+            <p>Up to 150 guests &nbsp;·&nbsp; Full bar &nbsp;·&nbsp; Custom menus</p>
+          </div>
+        </div>
+
+        <div class="event-card reveal">
+          <p class="eyebrow">Corporate &amp; Meetings</p>
+          <h3>Where Business<br>Meets the Fairway</h3>
+          <p>Retreats, team-building rounds, board meetings, and client outings. AV available on request.</p>
+          <div class="event-details">
+            <p>Flexible capacity &nbsp;·&nbsp; Course access &nbsp;·&nbsp; Catering packages</p>
+          </div>
+        </div>
+
+        <div class="event-card reveal">
+          <p class="eyebrow">Golf Tournaments</p>
+          <h3>Run Your<br>Own Tournament</h3>
+          <p>Scrambles, best-ball, fundraisers, and charity events. Scoring, prizes, and scoring managed on-site.</p>
+          <div class="event-details">
+            <p>4–144 players &nbsp;·&nbsp; Shotgun starts &nbsp;·&nbsp; Banquet dinner</p>
+          </div>
+        </div>
+
+        <div class="event-card reveal">
+          <p class="eyebrow">Holiday Events</p>
+          <h3>Celebrate Every<br>Season Here</h3>
+          <p>Thanksgiving, Christmas parties, New Year's, and beyond. We make the holidays easy for your team or family.</p>
+          <div class="event-details">
+            <p>Seasonal packages &nbsp;·&nbsp; Full bar &nbsp;·&nbsp; Festive décor</p>
+          </div>
+        </div>
+
+        <div class="event-card reveal" style="background:var(--ocean-slate);color:var(--foam)">
+          <p class="eyebrow">Ready to Book?</p>
+          <h3 style="color:var(--foam)">Let's Plan<br>Together</h3>
+          <p style="color:var(--limestone)">Fill out the inquiry form below or call the pro shop. We'll get back to you within one business day.</p>
+          <div class="event-details" style="border-color:rgba(237,231,216,0.2)">
+            <p style="color:var(--limestone)">(903) 123-4567</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Inquiry form ───────────────────────────────────────────────────── -->
+  <section class="events-inquiry" aria-labelledby="inquiry-heading">
+    <div class="container">
+      <div class="inquiry-inner">
+
+        <div class="inquiry-sidebar">
+          <p class="eyebrow reveal">Event Inquiry</p>
+          <div class="brass-rule reveal"></div>
+          <h2 id="inquiry-heading" class="reveal">Tell Us About<br>Your Event</h2>
+          <p class="reveal" style="margin-top:1rem">
+            Complete the form and our events team will be in touch within one business day
+            to discuss your needs and create a custom package.
+          </p>
+          <div class="inquiry-packet reveal">
+            <strong>Download our Events Packet</strong><br>
+            Full pricing, layouts, and FAQ for all event types.<br>
+            <a href="assets/events-packet.pdf" download>Download PDF &rarr;</a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <form id="events-form" novalidate>
+            <div class="form-group">
+              <label for="ev-name">Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="ev-name" name="name" required autocomplete="name" placeholder="Jane Smith">
+              <p class="error-msg" role="alert">Please enter your name.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="ev-email">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="ev-email" name="email" required autocomplete="email" placeholder="jane@example.com">
+              <p class="error-msg" role="alert">Please enter a valid email address.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="ev-phone">Phone</label>
+              <input type="tel" id="ev-phone" name="phone" autocomplete="tel" placeholder="(903) 000-0000">
+            </div>
+
+            <div class="form-group">
+              <label for="ev-type">Event Type <span aria-hidden="true">*</span></label>
+              <select id="ev-type" name="eventType" required>
+                <option value="">Select event type…</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Private Party">Private Party</option>
+                <option value="Corporate / Meeting">Corporate / Meeting</option>
+                <option value="Golf Tournament">Golf Tournament</option>
+                <option value="Holiday Event">Holiday Event</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="error-msg" role="alert">Please select an event type.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="ev-date">Preferred Date</label>
+              <input type="date" id="ev-date" name="eventDate">
+            </div>
+
+            <div class="form-group">
+              <label for="ev-guests">Expected Guest Count</label>
+              <input type="number" id="ev-guests" name="guestCount" min="1" max="300" placeholder="e.g. 75">
+            </div>
+
+            <div class="form-group">
+              <label for="ev-message">Additional Details <span aria-hidden="true">*</span></label>
+              <textarea id="ev-message" name="message" rows="4" required placeholder="Tell us about your event vision…"></textarea>
+              <p class="error-msg" role="alert">Please enter some details.</p>
+            </div>
+
+            <div class="form-submit-wrap">
+              <button type="submit" class="btn btn-primary">Send Inquiry</button>
+              <span class="spinner" aria-hidden="true"></span>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Menu Modal ────────────────────────────────────────────────────────────── -->
+<div id="menu-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Menu options" aria-hidden="true">
+  <div class="modal">
+    <button class="modal-close" aria-label="Close menu options">&times;</button>
+    <p class="eyebrow" style="color:var(--warm-accent)">The 19th Hole</p>
+    <h3>Our Menu</h3>
+    <p style="color:var(--cream);opacity:0.75;margin-top:0.5rem">
+      Classic East Texas comfort food, daily specials, and a full bar.
+    </p>
+    <div class="modal-options">
+      <a href="assets/menu.pdf" target="_blank" rel="noopener" class="btn-wine">
+        View Menu (PDF)
+      </a>
+      <a href="#" class="btn-wine-outline" target="_blank" rel="noopener">
+        Order Online
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Henderson Country Club</h3>
+        <p>East Texas' premier public golf course since 1932.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="booking.html">Book a Tee Time</a></li>
+          <li><a href="events.html">Events &amp; Dining</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <address>
+          Mon – Fri: 7 AM – 7 PM<br>
+          Sat – Sun: 6 AM – 8 PM<br>
+          Bar &amp; Grill: Daily 11 AM – 9 PM
+        </address>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          1234 Country Club Rd<br>
+          Henderson, TX 75652<br><br>
+          <a href="tel:+19031234567">(903) 123-4567</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Henderson Country Club</span>
+      <span>Henderson, TX · Est. 1932</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initNav }         from './js/nav.js';
+  import { initReveal }      from './js/reveal.js';
+  import { initMenuModal }   from './js/menu-modal.js';
+  import { initContactForm } from './js/contact-form.js';
+
+  initNav();
+  initReveal();
+  initMenuModal();
+  initContactForm('events-form', '/api/contact');
+</script>
+</body>
+</html>

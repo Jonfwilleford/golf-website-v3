@@ -1,0 +1,39 @@
+:root {
+  /* Palette */
+  --ocean-slate: #1F3A4D;
+  --cypress: #2E4A3C;
+  --pacific: #3E6E8C;
+  --brass: #B8995A;
+  --limestone: #EDE7D8;
+  --foam: #F7F4EC;
+  --ink: #16231C;
+
+  /* Restaurant sub-brand */
+  --wine-deep: #4A1C2A;
+  --burgundy: #6E2B3D;
+  --warm-accent: #C99A5B;
+  --cream: #F3E9DD;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-pad: clamp(1.5rem, 5vw, 4rem);
+
+  /* Transitions */
+  --transition-fast: 180ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 600ms ease;
+
+  /* Nav height */
+  --nav-h: 72px;
+}

@@ -1,0 +1,67 @@
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* Splash (logo/text on foam white) — starts invisible, faded in via Web Animations API */
+#loader-splash {
+  position: absolute;
+  inset: 0;
+  background: var(--foam);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1rem;
+}
+
+.loader-logo-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--ocean-slate);
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.loader-rule {
+  width: 44px;
+  height: 1px;
+  background: var(--brass);
+  margin: 1.25rem auto;
+}
+
+.loader-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  font-style: italic;
+  color: var(--ocean-slate);
+  opacity: 0.7;
+  text-align: center;
+}
+
+/* Lane container — lanes and carts positioned inside #loader directly */
+#loader-lanes {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loader { display: none; }
+}

@@ -1,0 +1,145 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+#stage{position:relative;width:100%;height:480px;overflow:hidden;background:#1B3A2D;border-radius:12px;font-family:'Cormorant Garamond',serif}
+#pagehero{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 90% at 50% 35%,#27523f 0%,#1B3A2D 60%,#122719 100%)}
+#pagehero .ph-eyebrow{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:#C9A84C;margin-bottom:14px}
+#pagehero .ph-title{font-family:'Playfair Display',serif;font-size:46px;color:#F4EFE4;font-weight:400;line-height:1.08}
+#pagehero .ph-title em{color:#dfc980;font-style:italic}
+#pagehero .ph-sub{font-size:15px;font-style:italic;color:rgba(244,239,228,.6);letter-spacing:.1em;margin-top:18px}
+#pagehero .ph-nav{position:absolute;top:22px;left:0;right:0;display:flex;justify-content:center;gap:30px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:rgba(244,239,228,.7)}
+.lane{position:absolute;left:0;width:100%;background:#F4EFE4;z-index:5}
+#splash{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none}
+#splash .eyebrow{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:#9c7d2e;margin-bottom:16px}
+#splash .title{font-family:'Playfair Display',serif;font-size:42px;color:#1B3A2D;font-weight:400;line-height:1.1}
+#splash .title em{color:#C9A84C;font-style:italic}
+#splash .rule{width:44px;height:1px;background:#C9A84C;margin:18px auto}
+#splash .sub{font-size:14px;font-style:italic;color:rgba(27,58,45,.6);letter-spacing:.1em}
+.cart{position:absolute;z-index:6;will-change:transform}
+.replay{margin-top:14px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;text-align:center;letter-spacing:.05em}
+</style>
+
+<div id="stage">
+  <div id="pagehero">
+    <div class="ph-nav"><span>Course</span><span>Membership</span><span>Events</span><span>Book</span></div>
+    <div class="ph-eyebrow">Tee Times Now Open</div>
+    <div class="ph-title">Where the Fairways<br><em>Meet the Pines</em></div>
+    <div class="ph-sub">East Texas&rsquo; premier private course since 1962</div>
+  </div>
+  <div id="splash">
+    <div class="eyebrow">Est. 1962 &middot; Henderson, Texas</div>
+    <div class="title">Henderson <em>Country Club</em></div>
+    <div class="rule"></div>
+    <div class="sub">A private retreat in the heart of East Texas</div>
+  </div>
+</div>
+<div class="replay" id="replay"><i class="ti ti-refresh" style="vertical-align:-2px"></i> replay animation</div>
+
+<script>
+const stage = document.getElementById('stage');
+const splash = document.getElementById('splash');
+const replay = document.getElementById('replay');
+
+const CART = '#F4EFE4';
+
+function cartSVG(){
+  return `<svg width="156" height="104" viewBox="0 0 525 350" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(525,0) scale(-1,1)">
+    <path d="M182 75 Q185 58 202 58 L352 58 Q368 58 372 75 L372 78 Q372 91 358 91 L196 91 Q182 91 182 78 Z" fill="${CART}"/>
+    <line x1="215" y1="91" x2="190" y2="225" stroke="${CART}" stroke-width="6"/>
+    <line x1="340" y1="91" x2="340" y2="170" stroke="${CART}" stroke-width="6"/>
+    <line x1="355" y1="91" x2="355" y2="170" stroke="${CART}" stroke-width="6"/>
+    <path d="M138 250 Q138 205 185 205 L215 205 L240 290 L165 290 Q138 290 138 250 Z" fill="${CART}"/>
+    <rect x="125" y="265" width="22" height="20" rx="4" fill="${CART}"/>
+    <line x1="215" y1="175" x2="180" y2="215" stroke="${CART}" stroke-width="6"/>
+    <rect x="165" y="195" width="42" height="14" rx="7" transform="rotate(40 186 202)" fill="${CART}"/>
+    <rect x="275" y="190" width="90" height="36" rx="12" fill="${CART}"/>
+    <rect x="336" y="140" width="28" height="90" rx="10" transform="skewX(-8)" fill="${CART}"/>
+    <path d="M255 225 L385 225 Q405 225 405 245 L405 285 L245 285 Z" fill="${CART}"/>
+    <rect x="225" y="285" width="150" height="10" fill="${CART}"/>
+    <circle cx="170" cy="285" r="42" fill="${CART}"/>
+    <circle cx="335" cy="285" r="42" fill="${CART}"/>
+    <rect x="395" y="280" width="22" height="15" rx="3" fill="${CART}"/>
+    </g>
+  </svg>`;
+}
+
+const ROWS = 4;
+const DUR = 2600;
+const STAG = 380;
+const CART_W = 156;
+const CART_H = 104;
+const WIPE_ANCHOR = 0.78;
+const WHEEL_BOTTOM = 327/350;
+
+const FADE_IN = 800;
+const HOLD = 3200;
+const FADE_OUT = 600;
+const DRIVE_START = FADE_IN + HOLD + FADE_OUT;
+
+function run(){
+  document.querySelectorAll('.cart').forEach(c=>c.remove());
+  document.querySelectorAll('.lane').forEach(c=>c.remove());
+  splash.style.transition='none';
+  splash.style.opacity='0';
+
+  const h = stage.clientHeight;
+  const w = stage.clientWidth;
+  const rowH = h / ROWS;
+  const startX = -CART_W - 20;
+  const endX = w + 60;
+  const dist = endX - startX;
+  const scale = 1.0;
+
+  const lanes=[];
+  for(let i=0;i<ROWS;i++){
+    const lane=document.createElement('div');
+    lane.className='lane';
+    lane.style.top=(i*rowH)+'px';
+    lane.style.height=Math.ceil(rowH+1)+'px';
+    lane.style.opacity='1';
+    stage.appendChild(lane);
+    lanes.push(lane);
+  }
+
+  splash.animate([{opacity:0},{opacity:1}],{duration:FADE_IN,fill:'forwards',easing:'ease-out'});
+  setTimeout(()=>{
+    splash.animate([{opacity:1},{opacity:0}],{duration:FADE_OUT,fill:'forwards',easing:'ease-in'});
+  }, FADE_IN+HOLD);
+
+  setTimeout(()=>{
+    const carts=[];
+    for(let i=0;i<ROWS;i++){
+      const cart=document.createElement('div');
+      cart.className='cart';
+      cart.innerHTML=cartSVG();
+      const laneBottom=(i+1)*rowH;
+      const wheelY=CART_H*scale*WHEEL_BOTTOM;
+      const y=laneBottom - wheelY;
+      cart.style.top=y+'px';cart.style.left='0px';
+      cart.style.transform=`translateX(${startX}px) scale(${scale})`;
+      stage.appendChild(cart);
+      carts.push({el:cart,lane:lanes[i],delay:i*STAG,scale});
+    }
+    const total=(ROWS-1)*STAG+DUR;
+    let start=null;
+    function frame(ts){
+      if(!start)start=ts;
+      const t=ts-start;
+      carts.forEach(c=>{
+        const ct=Math.min(Math.max((t-c.delay)/DUR,0),1);
+        const x=startX+dist*ct;
+        c.el.style.transform=`translateX(${x}px) scale(${c.scale})`;
+        const noseX=Math.max(0,Math.min(x+CART_W*c.scale*WIPE_ANCHOR,w));
+        c.lane.style.clipPath=`inset(0 0 0 ${noseX}px)`;
+        if(ct>=1)c.lane.style.opacity='0';
+      });
+      if(t<total)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }, DRIVE_START);
+}
+
+replay.addEventListener('click',run);
+setTimeout(run,300);
+</script>

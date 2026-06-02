@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book a tee time at Henderson Country Club — Henderson, TX. 9-hole public course open daily.">
+  <title>Book a Tee Time | Henderson Country Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/pages/booking.css">
+  <link rel="stylesheet" href="css/pages/events.css">
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────────────────────── -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Henderson CC</a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Tee Times</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div id="nav-drawer" class="nav-drawer" role="dialog" aria-label="Navigation menu">
+  <a href="index.html">Home</a>
+  <a href="booking.html">Tee Times</a>
+  <a href="events.html">Events</a>
+  <a href="membership.html">Membership</a>
+  <a href="contact.html">Contact</a>
+</div>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<main>
+  <!-- ── Hero ──────────────────────────────────────────────────────────── -->
+  <section class="booking-hero" aria-label="Tee Times hero">
+    <div class="container">
+      <p class="eyebrow" style="color:var(--brass)">Henderson Country Club</p>
+      <div class="hero-rule" style="margin:1rem auto"></div>
+      <h1 style="color:var(--foam)">Book a Tee Time</h1>
+      <p style="color:var(--limestone);max-width:44ch;margin:1rem auto 0">
+        9 holes, East Texas pines, and a cold drink waiting at the turn.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Booking flow ───────────────────────────────────────────────────── -->
+  <section class="section" style="background:var(--foam)" aria-labelledby="booking-heading">
+    <div class="container" style="max-width:780px">
+
+      <div class="booking-disclaimer">
+        <h4>About This Booking System</h4>
+        <p>
+          This native booking flow demonstrates the Henderson CC digital experience.
+          It currently runs on mock availability data. Full live booking integration
+          requires Square Appointments Plus/Premium with seller-level OAuth —
+          a simple upgrade path when ready to go live. In the meantime, call us directly at
+          <a href="tel:+19031234567">(903) 123-4567</a>.
+        </p>
+      </div>
+
+      <h2 id="booking-heading" class="sr-only">Select Your Tee Time</h2>
+
+      <!-- Stepper tabs -->
+      <nav class="stepper" aria-label="Booking steps">
+        <div class="step-tab active" data-step="1" role="tab" aria-selected="true">Date &amp; Time</div>
+        <div class="step-tab" data-step="2" role="tab" aria-selected="false">Players</div>
+        <div class="step-tab" data-step="3" role="tab" aria-selected="false">Transport</div>
+        <div class="step-tab" data-step="4" role="tab" aria-selected="false">Summary</div>
+        <div class="step-tab" data-step="5" role="tab" aria-selected="false">Confirm</div>
+      </nav>
+
+      <div id="booking-flow">
+
+        <!-- Step 1: Date & Time -->
+        <div class="step-panel active" data-step="1" role="tabpanel">
+          <h3 style="margin-bottom:var(--space-sm)">Select a Date</h3>
+          <div class="date-picker-wrap">
+            <label for="tee-date" class="sr-only">Tee time date</label>
+            <input type="date" id="tee-date" name="date">
+          </div>
+
+          <h3 style="margin:var(--space-md) 0 var(--space-sm)">Available Times</h3>
+          <div id="slot-grid" class="slot-grid" role="group" aria-label="Available tee times"></div>
+
+          <div class="step-nav">
+            <span></span>
+            <button type="button" class="btn btn-primary" data-next-step="2">Next: Players &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Players -->
+        <div class="step-panel" data-step="2" role="tabpanel">
+          <h3>How Many Players?</h3>
+          <p style="opacity:0.7;margin-top:0.5rem">Up to 4 players per tee time.</p>
+
+          <div class="player-selector" aria-label="Number of players">
+            <button class="count-btn" id="player-dec" aria-label="Decrease players" type="button">−</button>
+            <span class="player-count" id="player-count" aria-live="polite">2</span>
+            <button class="count-btn" id="player-inc" aria-label="Increase players" type="button">+</button>
+            <span style="font-family:var(--font-body);font-size:1rem;opacity:0.7">players</span>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn btn-outline" data-prev-step="1">&larr; Back</button>
+            <button type="button" class="btn btn-primary" data-next-step="3">Next: Transport &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Transport -->
+        <div class="step-panel" data-step="3" role="tabpanel">
+          <h3>Walking or Cart?</h3>
+          <div class="transport-grid" role="group" aria-label="Transport preference">
+            <div class="transport-card" data-transport="cart" role="button" tabindex="0" aria-pressed="true">
+              <h4>⛳ Golf Cart</h4>
+              <p>Included with your round. Shared cart per pair of players.</p>
+              <p style="color:var(--brass);font-family:var(--font-display);font-size:1.2rem;margin-top:0.5rem">$22 / player</p>
+            </div>
+            <div class="transport-card" data-transport="walking" role="button" tabindex="0" aria-pressed="false">
+              <h4>🚶 Walking</h4>
+              <p>Walk the course at your own pace. Pull carts available.</p>
+              <p style="color:var(--brass);font-family:var(--font-display);font-size:1.2rem;margin-top:0.5rem">$14 / player</p>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn btn-outline" data-prev-step="2">&larr; Back</button>
+            <button type="button" class="btn btn-primary" data-next-step="4">Next: Summary &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Summary -->
+        <div class="step-panel" data-step="4" role="tabpanel">
+          <h3 style="margin-bottom:var(--space-md)">Booking Summary</h3>
+          <div class="booking-summary">
+            <div class="summary-row">
+              <span>Date</span>
+              <span data-summary="date">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Tee Time</span>
+              <span data-summary="time">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Players</span>
+              <span data-summary="players">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Transport</span>
+              <span data-summary="transport">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Rate</span>
+              <span data-summary="price">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Total</span>
+              <span data-summary="total">—</span>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn btn-outline" data-prev-step="3">&larr; Back</button>
+            <button type="button" class="btn btn-primary" id="confirm-booking">Confirm Booking</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Confirmation -->
+        <div class="step-panel" data-step="5" role="tabpanel">
+          <div class="booking-confirm">
+            <div class="confirm-icon" aria-hidden="true">✓</div>
+            <h2>You're on the Tee!</h2>
+            <p style="margin:1rem auto;max-width:38ch;text-align:center">
+              Your tee time has been reserved. A confirmation has been sent to your email.
+            </p>
+            <p style="opacity:0.6;font-size:0.9rem;margin-top:0.5rem">
+              Confirmation #: <strong id="confirmation-id"></strong>
+            </p>
+            <div style="margin-top:var(--space-md);display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+              <a href="index.html" class="btn btn-outline">Back to Home</a>
+              <a href="booking.html" class="btn btn-primary">Book Another Round</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Contact CTA -->
+      <div class="booking-contact">
+        <p class="eyebrow" style="color:var(--brass)">Need Help?</p>
+        <p style="margin-top:0.5rem">Call the pro shop directly:</p>
+        <p style="font-family:var(--font-display);font-size:1.5rem;margin-top:0.25rem">
+          <a href="tel:+19031234567">(903) 123-4567</a>
+        </p>
+        <p style="opacity:0.6;font-size:0.85rem;margin-top:0.5rem">Mon – Fri 7 AM – 7 PM &nbsp;·&nbsp; Sat – Sun 6 AM – 8 PM</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Henderson Country Club</h3>
+        <p>East Texas' premier public golf course since 1932.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="booking.html">Book a Tee Time</a></li>
+          <li><a href="events.html">Events &amp; Dining</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <address>
+          Mon – Fri: 7 AM – 7 PM<br>
+          Sat – Sun: 6 AM – 8 PM<br>
+          Bar &amp; Grill: Daily 11 AM – 9 PM
+        </address>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          1234 Country Club Rd<br>
+          Henderson, TX 75652<br><br>
+          <a href="tel:+19031234567">(903) 123-4567</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Henderson Country Club</span>
+      <span>Henderson, TX · Est. 1932</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initNav }     from './js/nav.js';
+  import { initReveal }  from './js/reveal.js';
+  import { initBooking } from './js/booking.js';
+
+  initNav();
+  initReveal();
+  initBooking();
+</script>
+</body>
+</html>

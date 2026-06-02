@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Henderson Country Club membership — join East Texas' premier public 9-hole golf course since 1932. Membership tiers, benefits, and online portal.">
+  <title>Membership | Henderson Country Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/pages/membership.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────────────────────── -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Henderson CC</a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Tee Times</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div id="nav-drawer" class="nav-drawer" role="dialog" aria-label="Navigation menu">
+  <a href="index.html">Home</a>
+  <a href="booking.html">Tee Times</a>
+  <a href="events.html">Events</a>
+  <a href="membership.html">Membership</a>
+  <a href="contact.html">Contact</a>
+</div>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<main>
+  <!-- ── Hero ──────────────────────────────────────────────────────────── -->
+  <section class="membership-hero" aria-label="Membership hero">
+    <div class="container">
+      <p class="eyebrow" style="color:var(--brass)">Henderson Country Club</p>
+      <div style="width:56px;height:1px;background:var(--brass);margin:1rem auto"></div>
+      <h1 style="color:var(--foam)">Membership</h1>
+      <p style="color:var(--limestone);max-width:48ch;margin:1rem auto 0;text-align:center">
+        The course is always open to the public — but members enjoy preferred tee times,
+        discounted rates, and a genuine sense of belonging to something that's been here since 1932.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Tiers ─────────────────────────────────────────────────────────── -->
+  <section class="membership-tiers" aria-labelledby="tiers-heading">
+    <div class="container">
+      <div style="text-align:center">
+        <p class="eyebrow reveal">Membership Plans</p>
+        <div class="brass-rule reveal" style="margin:1rem auto"></div>
+        <h2 id="tiers-heading" class="reveal">Find Your Fit</h2>
+        <p class="reveal" style="margin:1rem auto 0;max-width:52ch;text-align:center;opacity:0.75">
+          All memberships include unlimited access to our 9-hole course. Pick the tier
+          that matches how often you play.
+        </p>
+      </div>
+
+      <div class="tiers-grid">
+
+        <div class="tier-card reveal">
+          <p class="tier-name">Weekday</p>
+          <p class="tier-price">$79<span>/mo</span></p>
+          <p class="tier-desc">Monday through Friday unlimited play — perfect for the working golfer.</p>
+          <ul class="tier-features">
+            <li>Unlimited weekday rounds</li>
+            <li>10% bar &amp; restaurant discount</li>
+            <li>Priority tee time booking</li>
+            <li>Member newsletter</li>
+            <li>Guest rate: $16/round</li>
+          </ul>
+          <div class="tier-cta">
+            <a href="contact.html" class="btn btn-outline">Get Started</a>
+          </div>
+        </div>
+
+        <div class="tier-card featured reveal">
+          <div class="tier-badge">Most Popular</div>
+          <p class="tier-name" style="color:var(--foam)">Full</p>
+          <p class="tier-price">$129<span>/mo</span></p>
+          <p class="tier-desc" style="color:var(--limestone)">Seven-day unlimited play — the full Henderson CC experience.</p>
+          <ul class="tier-features">
+            <li>Unlimited rounds, 7 days</li>
+            <li>15% bar &amp; restaurant discount</li>
+            <li>First access to tee times</li>
+            <li>2 free guest rounds/month</li>
+            <li>Handicap tracking</li>
+            <li>Invitations to member events</li>
+          </ul>
+          <div class="tier-cta">
+            <a href="contact.html" class="btn btn-primary" style="background:var(--brass)">Get Started</a>
+          </div>
+        </div>
+
+        <div class="tier-card reveal">
+          <p class="tier-name">Family</p>
+          <p class="tier-price">$189<span>/mo</span></p>
+          <p class="tier-desc">Full membership for up to 2 adults and any junior players in the household.</p>
+          <ul class="tier-features">
+            <li>2 adults + juniors (under 18)</li>
+            <li>Unlimited rounds, 7 days</li>
+            <li>20% bar &amp; restaurant discount</li>
+            <li>First access to tee times</li>
+            <li>4 free guest rounds/month</li>
+            <li>Junior clinic access</li>
+            <li>Handicap tracking (all members)</li>
+          </ul>
+          <div class="tier-cta">
+            <a href="contact.html" class="btn btn-outline">Get Started</a>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="reveal" style="text-align:center;margin-top:var(--space-md);opacity:0.6;font-size:0.875rem">
+        All prices are monthly, billed annually. Month-to-month rates available.
+        <a href="contact.html" style="color:var(--ocean-slate)">Contact us</a> for corporate or senior rates.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Portal teaser ─────────────────────────────────────────────────── -->
+  <section class="portal-teaser" aria-labelledby="portal-heading">
+    <div class="container">
+      <div style="text-align:center">
+        <p class="eyebrow reveal">Members Portal</p>
+        <div class="brass-rule reveal" style="margin:1rem auto"></div>
+        <h2 id="portal-heading" class="reveal">Your Membership,<br>Online</h2>
+        <p class="reveal" style="margin:1rem auto 0;max-width:50ch;text-align:center;opacity:0.75">
+          A full member dashboard is on the roadmap — dues payments, billing history,
+          handicap tracking, and more. Here's what it will look like.
+        </p>
+      </div>
+
+      <div class="portal-frame reveal">
+        <div class="portal-topbar">
+          <strong>Henderson CC · Member Portal</strong>
+          <span>J. Smith &nbsp;·&nbsp; Full Membership</span>
+        </div>
+        <div class="portal-body">
+          <nav class="portal-sidebar" aria-label="Portal navigation (mockup)">
+            <div class="portal-nav-item active">Dashboard</div>
+            <div class="portal-nav-item">Tee Times</div>
+            <div class="portal-nav-item">Billing</div>
+            <div class="portal-nav-item">Handicap</div>
+            <div class="portal-nav-item">Settings</div>
+          </nav>
+          <div class="portal-content" aria-label="Portal dashboard preview">
+            <h4>Dashboard</h4>
+            <div class="portal-stat-row">
+              <div class="portal-stat">
+                <div class="portal-stat-value">47</div>
+                <div class="portal-stat-label">Rounds This Year</div>
+              </div>
+              <div class="portal-stat">
+                <div class="portal-stat-value">14.2</div>
+                <div class="portal-stat-label">Handicap Index</div>
+              </div>
+              <div class="portal-stat">
+                <div class="portal-stat-value">2</div>
+                <div class="portal-stat-label">Guest Passes Left</div>
+              </div>
+            </div>
+            <h4 style="margin-bottom:0.5rem;font-size:1rem">Recent Billing</h4>
+            <table class="portal-table" aria-label="Billing history preview">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Jun 1, 2026</td>
+                  <td>Full Membership — June</td>
+                  <td>$129.00</td>
+                  <td><span class="badge badge-green">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>May 1, 2026</td>
+                  <td>Full Membership — May</td>
+                  <td>$129.00</td>
+                  <td><span class="badge badge-green">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>Apr 1, 2026</td>
+                  <td>Full Membership — April</td>
+                  <td>$129.00</td>
+                  <td><span class="badge badge-green">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>Mar 24, 2026</td>
+                  <td>Guest Round — M. Johnson</td>
+                  <td>$16.00</td>
+                  <td><span class="badge badge-blue">Posted</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <p class="portal-teaser-note reveal">
+        <strong>Build note:</strong> A live members portal requires authentication, stored billing, and recurring payments —
+        a substantial, security-sensitive build. This mockup communicates the vision; the real portal is a phase-2 project.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Leaderboard ───────────────────────────────────────────────────── -->
+  <section class="leaderboard-section" aria-labelledby="leaderboard-heading">
+    <div class="container">
+      <div style="text-align:center">
+        <p class="eyebrow reveal">Club Rankings</p>
+        <div class="brass-rule reveal" style="margin:1rem auto"></div>
+        <h2 id="leaderboard-heading" class="reveal">Member Leaderboard</h2>
+        <p class="reveal" style="margin:1rem auto 0;max-width:48ch;text-align:center;opacity:0.75">
+          Current handicap-adjusted standings for Henderson CC members. Updated weekly.
+        </p>
+      </div>
+
+      <table class="leaderboard-table reveal" style="margin-top:var(--space-lg)" aria-label="Member leaderboard">
+        <thead>
+          <tr>
+            <th style="width:56px">Rank</th>
+            <th>Player</th>
+            <th>Handicap</th>
+            <th>Best Round</th>
+            <th>Rounds</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="rank-badge gold" aria-label="1st place">1</span></td>
+            <td>T. Calloway</td>
+            <td>4.1</td>
+            <td>71</td>
+            <td>38</td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge silver" aria-label="2nd place">2</span></td>
+            <td>B. Hargrove</td>
+            <td>5.8</td>
+            <td>73</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge bronze" aria-label="3rd place">3</span></td>
+            <td>M. Prewitt</td>
+            <td>7.2</td>
+            <td>75</td>
+            <td>29</td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge">4</span></td>
+            <td>D. Whatley</td>
+            <td>9.4</td>
+            <td>77</td>
+            <td>52</td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge">5</span></td>
+            <td>A. Fontenot</td>
+            <td>11.0</td>
+            <td>79</td>
+            <td>21</td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge">6</span></td>
+            <td>R. Stegall</td>
+            <td>12.6</td>
+            <td>80</td>
+            <td>33</td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge">7</span></td>
+            <td>L. Thibodeaux</td>
+            <td>14.2</td>
+            <td>82</td>
+            <td>18</td>
+          </tr>
+          <tr>
+            <td><span class="rank-badge">8</span></td>
+            <td>P. Guidry</td>
+            <td>16.9</td>
+            <td>85</td>
+            <td>41</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="reveal" style="text-align:center;margin-top:var(--space-md);opacity:0.5;font-size:0.8rem">
+        Mock data — for design purposes. Live leaderboard requires member portal authentication.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Henderson Country Club</h3>
+        <p>East Texas' premier public golf course since 1932.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="booking.html">Book a Tee Time</a></li>
+          <li><a href="events.html">Events &amp; Dining</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <address>
+          Mon – Fri: 7 AM – 7 PM<br>
+          Sat – Sun: 6 AM – 8 PM<br>
+          Bar &amp; Grill: Daily 11 AM – 9 PM
+        </address>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          1234 Country Club Rd<br>
+          Henderson, TX 75652<br><br>
+          <a href="tel:+19031234567">(903) 123-4567</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Henderson Country Club</span>
+      <span>Henderson, TX · Est. 1932</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initNav }    from './js/nav.js';
+  import { initReveal } from './js/reveal.js';
+
+  initNav();
+  initReveal();
+</script>
+</body>
+</html>

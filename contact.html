@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Henderson Country Club — phone, email, address, hours, and an online contact form.">
+  <title>Contact | Henderson Country Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/pages/contact.css">
+  <link rel="stylesheet" href="css/pages/events.css">
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────────────────────── -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Henderson CC</a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Tee Times</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div id="nav-drawer" class="nav-drawer" role="dialog" aria-label="Navigation menu">
+  <a href="index.html">Home</a>
+  <a href="booking.html">Tee Times</a>
+  <a href="events.html">Events</a>
+  <a href="membership.html">Membership</a>
+  <a href="contact.html">Contact</a>
+</div>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<main>
+  <!-- ── Hero ──────────────────────────────────────────────────────────── -->
+  <section class="contact-hero" aria-label="Contact page hero">
+    <div class="container">
+      <p class="eyebrow reveal" style="color:var(--brass)">Get in Touch</p>
+      <div class="brass-rule reveal" style="margin:1rem auto"></div>
+      <h1 class="reveal" style="color:var(--foam)">Contact Us</h1>
+      <p class="reveal" style="color:var(--limestone);max-width:42ch;margin:1rem auto 0;text-align:center">
+        We'd love to hear from you. Reach out about tee times, events, or just to say hello.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Contact content ───────────────────────────────────────────────── -->
+  <section class="contact-section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Info column -->
+        <div class="contact-info">
+          <h2 id="contact-heading" class="reveal">Find Us</h2>
+
+          <div class="contact-block reveal">
+            <p class="eyebrow">Address</p>
+            <address style="font-style:normal">
+              1234 Country Club Road<br>
+              Henderson, TX 75652
+            </address>
+          </div>
+
+          <div class="contact-block reveal">
+            <p class="eyebrow">Phone</p>
+            <p><a href="tel:+19031234567">(903) 123-4567</a></p>
+            <p style="font-size:0.85rem;opacity:0.6;margin-top:0.25rem">Pro Shop · Bar · Events</p>
+          </div>
+
+          <div class="contact-block reveal">
+            <p class="eyebrow">Email</p>
+            <p><a href="mailto:info@hendersoncountryclub.com">info@hendersoncountryclub.com</a></p>
+          </div>
+
+          <div class="contact-block reveal">
+            <p class="eyebrow">Hours</p>
+            <p>
+              Mon – Fri: 7:00 AM – 7:00 PM<br>
+              Sat – Sun: 6:00 AM – 8:00 PM<br>
+              <span style="opacity:0.65;font-size:0.85rem">Bar &amp; Grill: Daily 11 AM – 9 PM</span>
+            </p>
+          </div>
+
+          <div class="map-embed reveal" aria-label="Map to Henderson Country Club">
+            <!-- Replace src with a real Google Maps embed URL -->
+            <div class="map-placeholder">
+              Google Maps embed<br>
+              <small>1234 Country Club Rd, Henderson TX</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form column -->
+        <div class="reveal">
+          <p class="eyebrow">Send a Message</p>
+          <div class="brass-rule"></div>
+          <h3 style="margin-bottom:var(--space-md)">We'll Be in Touch</h3>
+
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder="Jane Smith">
+              <p class="error-msg" role="alert">Please enter your name.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="jane@example.com">
+              <p class="error-msg" role="alert">Please enter a valid email address.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(903) 000-0000">
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject">
+                <option value="">Select a subject…</option>
+                <option value="Tee Times">Tee Times</option>
+                <option value="Events & Weddings">Events &amp; Weddings</option>
+                <option value="Membership">Membership</option>
+                <option value="Restaurant">Restaurant</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" required placeholder="Tell us how we can help…"></textarea>
+              <p class="error-msg" role="alert">Please enter a message.</p>
+            </div>
+
+            <div class="form-submit-wrap">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <span class="spinner" aria-hidden="true"></span>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Henderson Country Club</h3>
+        <p>East Texas' premier public golf course since 1932.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="booking.html">Book a Tee Time</a></li>
+          <li><a href="events.html">Events &amp; Dining</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <address>
+          Mon – Fri: 7 AM – 7 PM<br>
+          Sat – Sun: 6 AM – 8 PM<br>
+          Bar &amp; Grill: Daily 11 AM – 9 PM
+        </address>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          1234 Country Club Rd<br>
+          Henderson, TX 75652<br><br>
+          <a href="tel:+19031234567">(903) 123-4567</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Henderson Country Club</span>
+      <span>Henderson, TX · Est. 1932</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initNav }         from './js/nav.js';
+  import { initReveal }      from './js/reveal.js';
+  import { initContactForm } from './js/contact-form.js';
+
+  initNav();
+  initReveal();
+  initContactForm('contact-form', '/api/contact');
+</script>
+</body>
+</html>

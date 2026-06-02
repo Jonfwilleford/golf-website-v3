@@ -1,0 +1,17 @@
+{
+  "name": "henderson-country-club",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "deploy": "vercel deploy"
+  },
+  "dependencies": {
+    "resend": "^3.2.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.3",
+    "vercel": "^37.0.0"
+  }
+}

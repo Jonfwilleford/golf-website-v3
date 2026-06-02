@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Henderson Country Club — East Texas' premier public golf course since 1932. 9 holes, full bar, restaurant, and event hosting in Henderson, TX.">
+  <title>Henderson Country Club | Where the Fairways Meet the Pines</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+
+<!-- ── Loader ──────────────────────────────────────────────────────────────── -->
+<div id="loader" aria-hidden="true">
+  <div id="loader-splash">
+    <p class="loader-eyebrow">Est. 1932 &nbsp;·&nbsp; Henderson, Texas</p>
+    <h1 class="loader-logo-text">Henderson<br>Country Club</h1>
+    <div class="loader-rule"></div>
+    <p class="loader-subtitle">Where the Fairways Meet the Pines</p>
+  </div>
+  <div id="loader-lanes"></div>
+</div>
+
+<!-- ── Navigation ──────────────────────────────────────────────────────────── -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Henderson CC</a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Tee Times</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="nav-drawer" class="nav-drawer" role="dialog" aria-label="Navigation menu">
+  <a href="index.html">Home</a>
+  <a href="booking.html">Tee Times</a>
+  <a href="events.html">Events</a>
+  <a href="membership.html">Membership</a>
+  <a href="contact.html">Contact</a>
+</div>
+<div class="nav-overlay" aria-hidden="true"></div>
+
+<!-- ── Hero ───────────────────────────────────────────────────────────────── -->
+<main>
+  <section class="hero" aria-label="Welcome to Henderson Country Club">
+    <div class="hero-bg" style="background-image: url('assets/img/hero.jpg')"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. 1932 &nbsp;·&nbsp; Henderson, Texas</p>
+      <h1 class="hero-title">Where the Fairways<br>Meet the Pines</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-location">Henderson, TX</p>
+      <p class="hero-sub">East Texas' Premier Golf Since 1932</p>
+      <a href="booking.html" class="btn btn-primary">Book a Tee Time</a>
+    </div>
+  </section>
+
+  <!-- ── Legacy / About ────────────────────────────────────────────────── -->
+  <section class="section about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-image reveal">
+          <div class="about-image-placeholder" aria-hidden="true">Course Photography</div>
+        </div>
+
+        <div class="about-body">
+          <p class="eyebrow reveal">Our Story</p>
+          <div class="brass-rule reveal"></div>
+          <h2 id="about-heading" class="reveal">Nearly a Century<br>of East Texas Golf</h2>
+          <p class="reveal" style="margin-top:1.25rem">
+            Since 1932, Henderson Country Club has been the heart of golf in East Texas.
+            Our 9-hole course winds through the native pines that define this corner of the
+            state — a landscape as unhurried and welcoming as the game itself.
+          </p>
+          <p class="reveal" style="margin-top:1rem">
+            We're a public course proud of our heritage, our community, and the tradition
+            of bringing players together — whether it's a weekend round, a tournament, or
+            a first swing. Pull up a chair at the bar after your round. Stay for the grill.
+            You're always welcome here.
+          </p>
+          <div class="about-ctas reveal">
+            <a href="booking.html" class="btn btn-primary">Book Now</a>
+            <a href="contact.html" class="btn btn-outline">Contact Us</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Amenities band ─────────────────────────────────────────────────── -->
+  <section class="amenities" aria-labelledby="amenities-heading">
+    <div class="container">
+      <h2 id="amenities-heading" class="sr-only">Our Amenities</h2>
+      <div class="amenities-grid">
+
+        <a href="events.html#weddings" class="amenity-tile reveal" style="text-decoration:none">
+          <span class="amenity-icon" aria-hidden="true">💐</span>
+          <p class="amenity-title">Weddings</p>
+          <p class="amenity-desc">Ceremony & reception packages in a scenic pine setting</p>
+          <span class="amenity-link">Learn more</span>
+        </a>
+
+        <a href="events.html#events" class="amenity-tile reveal" style="text-decoration:none">
+          <span class="amenity-icon" aria-hidden="true">🎉</span>
+          <p class="amenity-title">Private Events</p>
+          <p class="amenity-desc">Corporate meetings, parties, and golf outings</p>
+          <span class="amenity-link">Learn more</span>
+        </a>
+
+        <a href="events.html#restaurant" class="amenity-tile reveal" style="text-decoration:none">
+          <span class="amenity-icon" aria-hidden="true">🍽️</span>
+          <p class="amenity-title">Restaurant &amp; Grill</p>
+          <p class="amenity-desc">Classic comfort food, cold drinks, and the 19th hole</p>
+          <span class="amenity-link">View menu</span>
+        </a>
+
+        <a href="events.html#restaurant" class="amenity-tile reveal" style="text-decoration:none" data-modal="menu">
+          <span class="amenity-icon" aria-hidden="true">🍺</span>
+          <p class="amenity-title">Full Bar</p>
+          <p class="amenity-desc">Draft beers, cocktails, and everything in between</p>
+          <span class="amenity-link">See menu</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <h3>Henderson Country Club</h3>
+        <p>East Texas' premier public golf course since 1932. 9 holes, full bar, restaurant, and event hosting.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="booking.html">Book a Tee Time</a></li>
+          <li><a href="events.html">Events &amp; Dining</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <address>
+          Mon – Fri: 7 AM – 7 PM<br>
+          Sat – Sun: 6 AM – 8 PM<br>
+          Bar &amp; Grill:<br>
+          Daily 11 AM – 9 PM
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          1234 Country Club Rd<br>
+          Henderson, TX 75652<br><br>
+          <a href="tel:+19031234567">(903) 123-4567</a><br>
+          <a href="mailto:info@hendersoncountryclub.com">info@hendersoncountryclub.com</a>
+        </address>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Henderson Country Club</span>
+      <span>Henderson, TX · Est. 1932</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initLoader } from './js/loader.js';
+  import { initNav }    from './js/nav.js';
+  import { initReveal } from './js/reveal.js';
+
+  initLoader();
+  initNav();
+  initReveal();
+</script>
+</body>
+</html>
