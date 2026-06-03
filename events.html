@@ -51,7 +51,7 @@
       <div class="restaurant-inner">
 
         <div class="restaurant-image reveal">
-          <div class="restaurant-image-placeholder" aria-hidden="true">Restaurant Photography</div>
+          <img src="assets/img/bar.jpg" alt="The 19th Hole Bar at Henderson Country Club">
         </div>
 
         <div class="restaurant-body">
@@ -295,11 +295,13 @@
 </footer>
 
 <script type="module">
+  import { initLoader }      from './js/loader.js';
   import { initNav }         from './js/nav.js';
   import { initReveal }      from './js/reveal.js';
   import { initMenuModal }   from './js/menu-modal.js';
   import { initContactForm } from './js/contact-form.js';
 
+  initLoader();
   initNav();
   initReveal();
   initMenuModal();

@@ -254,10 +254,12 @@
 </footer>
 
 <script type="module">
+  import { initLoader }  from './js/loader.js';
   import { initNav }     from './js/nav.js';
   import { initReveal }  from './js/reveal.js';
   import { initBooking } from './js/booking.js';
 
+  initLoader();
   initNav();
   initReveal();
   initBooking();

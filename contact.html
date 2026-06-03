@@ -199,10 +199,12 @@
 </footer>
 
 <script type="module">
+  import { initLoader }      from './js/loader.js';
   import { initNav }         from './js/nav.js';
   import { initReveal }      from './js/reveal.js';
   import { initContactForm } from './js/contact-form.js';
 
+  initLoader();
   initNav();
   initReveal();
   initContactForm('contact-form', '/api/contact');

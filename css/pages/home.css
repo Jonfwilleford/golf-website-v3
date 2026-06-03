@@ -38,7 +38,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--foam);
   margin-bottom: 1.25rem;
 }
 
@@ -64,7 +64,7 @@
   font-size: clamp(0.8rem, 1vw, 0.9rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--foam);
   margin-bottom: 2.5rem;
 }
 

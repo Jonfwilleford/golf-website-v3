@@ -8,9 +8,13 @@ const WIPE_ANCHOR  = 0.78;       // fraction of cart width where wipe edge track
 const WHEEL_BOTTOM = 327 / 350;  // wheel-ground point in SVG viewBox coords
 
 const FADE_IN     = 800;
-const HOLD        = 3200;
+const HOLD        = 1700;   // logo hold — was 3200
 const FADE_OUT    = 600;
 const DRIVE_START = FADE_IN + HOLD + FADE_OUT;
+
+// Sub-load cart speed (no splash, scaled to run ~2s faster than first-load carts)
+const DUR_SUB  = 1200;  // was 2600
+const STAG_SUB = 180;   // was 380
 
 const CART_COLOR = '#F7F4EC';    // foam white — one-line rebrand
 
@@ -49,25 +53,16 @@ function isFirstLoad() {
   return true;
 }
 
-// ── Main entry point ──────────────────────────────────────────────────────────
-export function initLoader() {
-  if (prefersReducedMotion()) return;
-  if (!isFirstLoad()) return;
+function buildLanes(loaderEl, w, h) {
+  const rowH    = h / ROWS;
+  let lanesEl   = loaderEl.querySelector('#loader-lanes');
+  if (!lanesEl) {
+    lanesEl = document.createElement('div');
+    lanesEl.id = 'loader-lanes';
+    lanesEl.style.cssText = 'position:absolute;inset:0;z-index:5;pointer-events:none';
+    loaderEl.appendChild(lanesEl);
+  }
 
-  const loaderEl = document.getElementById('loader');
-  if (!loaderEl) return;
-
-  loaderEl.style.pointerEvents = 'all';
-  document.body.style.overflow = 'hidden';
-
-  const splash  = document.getElementById('loader-splash');
-  const lanesEl = document.getElementById('loader-lanes');
-
-  const w    = window.innerWidth;
-  const h    = window.innerHeight;
-  const rowH = h / ROWS;
-
-  // ── Build lane divs ─────────────────────────────────────────────────────────
   const lanes = [];
   for (let i = 0; i < ROWS; i++) {
     const lane = document.createElement('div');
@@ -78,75 +73,113 @@ export function initLoader() {
       height: ${Math.ceil(rowH + 1)}px;
       background: var(--foam);
       z-index: 5;
+      transition: opacity 120ms ease;
     `;
     lanesEl.appendChild(lane);
     lanes.push(lane);
   }
+  return { lanes, rowH };
+}
 
-  // ── Splash fade-in → hold → fade-out ────────────────────────────────────────
-  splash.animate(
-    [{ opacity: 0 }, { opacity: 1 }],
-    { duration: FADE_IN, fill: 'forwards', easing: 'ease-out' }
-  );
+function driveCarts(loaderEl, lanes, rowH, w, dur = DUR, stag = STAG) {
+  const startX = -CART_W - 20;
+  const endX   = w + 60;
+  const dist   = endX - startX;
 
-  setTimeout(() => {
-    splash.animate(
-      [{ opacity: 1 }, { opacity: 0 }],
-      { duration: FADE_OUT, fill: 'forwards', easing: 'ease-in' }
-    );
-  }, FADE_IN + HOLD);
+  const carts = lanes.map((lane, i) => {
+    const cart = document.createElement('div');
+    cart.style.cssText = 'position: absolute; z-index: 6; will-change: transform;';
+    cart.innerHTML = cartSVG();
 
-  // ── Launch carts after splash is gone ────────────────────────────────────────
-  setTimeout(() => {
-    const startX = -CART_W - 20;
-    const endX   = w + 60;
-    const dist   = endX - startX;
+    const laneBottom = (i + 1) * rowH;
+    const wheelY     = CART_H * WHEEL_BOTTOM;
+    cart.style.top  = `${laneBottom - wheelY}px`;
+    cart.style.left = '0px';
+    cart.style.transform = `translateX(${startX}px)`;
 
-    const carts = lanes.map((lane, i) => {
-      const cart = document.createElement('div');
-      cart.style.cssText = 'position: absolute; z-index: 6; will-change: transform;';
-      cart.innerHTML = cartSVG();
+    loaderEl.appendChild(cart);
+    return { el: cart, lane, delay: i * stag };
+  });
 
-      const laneBottom = (i + 1) * rowH;
-      const wheelY     = CART_H * WHEEL_BOTTOM;
-      cart.style.top  = `${laneBottom - wheelY}px`;
-      cart.style.left = '0px';
-      cart.style.transform = `translateX(${startX}px)`;
+  const total = (ROWS - 1) * stag + dur;
+  let start = null;
 
-      loaderEl.appendChild(cart);
-      return { el: cart, lane, delay: i * STAG };
+  function frame(ts) {
+    if (!start) start = ts;
+    const t = ts - start;
+
+    carts.forEach(c => {
+      const ct    = Math.min(Math.max((t - c.delay) / dur, 0), 1);
+      const x     = startX + dist * ct;
+      const noseX = Math.max(0, Math.min(x + CART_W * WIPE_ANCHOR, w));
+
+      c.el.style.transform  = `translateX(${x}px)`;
+      c.lane.style.clipPath = `inset(0 0 0 ${noseX}px)`;
+
+      if (ct >= 1) c.lane.style.opacity = '0';
     });
 
-    const total = (ROWS - 1) * STAG + DUR;
-    let start = null;
-
-    function frame(ts) {
-      if (!start) start = ts;
-      const t = ts - start;
-
-      carts.forEach(c => {
-        const ct    = Math.min(Math.max((t - c.delay) / DUR, 0), 1);
-        const x     = startX + dist * ct;
-        const noseX = Math.max(0, Math.min(x + CART_W * WIPE_ANCHOR, w));
-
-        c.el.style.transform  = `translateX(${x}px)`;
-        c.lane.style.clipPath = `inset(0 0 0 ${noseX}px)`;
-
-        if (ct >= 1) c.lane.style.opacity = '0';
-      });
-
-      if (t < total) {
-        requestAnimationFrame(frame);
-      } else {
-        loaderEl.style.transition = 'opacity 200ms ease';
-        loaderEl.style.opacity    = '0';
-        setTimeout(() => {
-          loaderEl.remove();
-          document.body.style.overflow = '';
-        }, 200);
-      }
+    if (t < total) {
+      requestAnimationFrame(frame);
+    } else {
+      loaderEl.style.transition = 'opacity 200ms ease';
+      loaderEl.style.opacity    = '0';
+      setTimeout(() => {
+        loaderEl.remove();
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+      }, 200);
     }
+  }
 
-    requestAnimationFrame(frame);
-  }, DRIVE_START);
+  requestAnimationFrame(frame);
+}
+
+// ── Main entry point ──────────────────────────────────────────────────────────
+export function initLoader() {
+  if (prefersReducedMotion()) return;
+
+  const first = isFirstLoad();
+
+  let loaderEl = document.getElementById('loader');
+
+  // Pages without the loader HTML get a minimal injected overlay
+  if (!loaderEl) {
+    if (first) return;
+    loaderEl = document.createElement('div');
+    loaderEl.id = 'loader';
+    loaderEl.style.cssText = 'position:fixed;inset:0;z-index:1000;pointer-events:all;';
+    document.body.prepend(loaderEl);
+  }
+
+  loaderEl.style.pointerEvents = 'all';
+
+  // Compensate for scrollbar width so restoring overflow doesn't shift layout
+  const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.paddingRight = `${scrollbarW}px`;
+  document.body.style.overflow = 'hidden';
+
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const { lanes, rowH } = buildLanes(loaderEl, w, h);
+
+  if (first) {
+    const splash = document.getElementById('loader-splash');
+
+    splash.animate(
+      [{ opacity: 0 }, { opacity: 1 }],
+      { duration: FADE_IN, fill: 'forwards', easing: 'ease-out' }
+    );
+
+    setTimeout(() => {
+      splash.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: FADE_OUT, fill: 'forwards', easing: 'ease-in' }
+      );
+    }, FADE_IN + HOLD);
+
+    setTimeout(() => driveCarts(loaderEl, lanes, rowH, w), DRIVE_START);
+  } else {
+    driveCarts(loaderEl, lanes, rowH, w, DUR_SUB, STAG_SUB);
+  }
 }
